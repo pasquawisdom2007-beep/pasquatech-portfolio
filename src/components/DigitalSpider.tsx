@@ -2,21 +2,21 @@ import { useEffect, useRef } from "react";
 
 type Point = { x: number; y: number };
 
-const PURPLE = "#8B00FF";
-const VIOLET = "#BF00FF";
-const LAVENDER = "#D6A3FF";
+const ELECTRIC_BLUE = "#2F80FF";
+const CYBER_BLUE = "#4BA3FF";
+const ICE_BLUE = "#B9DDFF";
 
 function drawNode(ctx: CanvasRenderingContext2D, point: Point, radius: number, alpha = 1) {
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.shadowColor = VIOLET;
+  ctx.shadowColor = CYBER_BLUE;
   ctx.shadowBlur = radius * 4;
-  ctx.fillStyle = LAVENDER;
+  ctx.fillStyle = ICE_BLUE;
   ctx.beginPath();
   ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
   ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.strokeStyle = PURPLE;
+  ctx.strokeStyle = ELECTRIC_BLUE;
   ctx.lineWidth = Math.max(0.7, radius * 0.45);
   ctx.stroke();
   ctx.restore();
@@ -27,13 +27,13 @@ function drawSegment(ctx: CanvasRenderingContext2D, from: Point, to: Point, scal
   ctx.globalAlpha = alpha;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  ctx.strokeStyle = "rgba(191, 0, 255, 0.2)";
+  ctx.strokeStyle = "rgba(75, 163, 255, 0.24)";
   ctx.lineWidth = 5.5 * scale;
   ctx.beginPath();
   ctx.moveTo(from.x, from.y);
   ctx.lineTo(to.x, to.y);
   ctx.stroke();
-  ctx.strokeStyle = VIOLET;
+  ctx.strokeStyle = CYBER_BLUE;
   ctx.lineWidth = Math.max(1, 1.35 * scale);
   ctx.beginPath();
   ctx.moveTo(from.x, from.y);
@@ -85,7 +85,7 @@ function drawLeg(
   if (isSwinging && swing > 0.72) {
     ctx.save();
     ctx.globalAlpha = (swing - 0.72) * 1.8;
-    ctx.strokeStyle = LAVENDER;
+    ctx.strokeStyle = ICE_BLUE;
     ctx.lineWidth = 0.8 * scale;
     ctx.beginPath();
     ctx.arc(foot.x, foot.y, 7 * scale, 0, Math.PI * 2);
@@ -112,20 +112,30 @@ function drawSpider(ctx: CanvasRenderingContext2D, x: number, y: number, scale: 
     }
   }
 
-  // Small geometric central hub: intentionally skeletal, not a bulky body.
-  ctx.strokeStyle = LAVENDER;
+  // Two linked wireframe body segments keep the silhouette recognisably spider-like.
+  ctx.strokeStyle = ICE_BLUE;
   ctx.lineWidth = 1.3 * scale;
   ctx.beginPath();
-  ctx.ellipse(center.x, center.y, 14 * scale, 11 * scale, 0, 0, Math.PI * 2);
+  ctx.ellipse(center.x - 5 * scale, center.y + 1 * scale, 12 * scale, 9 * scale, -0.1, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = PURPLE;
+  ctx.beginPath();
+  ctx.ellipse(center.x + 8 * scale, center.y - 1 * scale, 8 * scale, 7 * scale, 0.08, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = ELECTRIC_BLUE;
   ctx.lineWidth = 0.9 * scale;
   ctx.beginPath();
-  ctx.moveTo(center.x - 12 * scale, center.y);
-  ctx.lineTo(center.x + 12 * scale, center.y);
-  ctx.moveTo(center.x, center.y - 10 * scale);
-  ctx.lineTo(center.x, center.y + 10 * scale);
+  ctx.moveTo(center.x - 15 * scale, center.y + 1 * scale);
+  ctx.lineTo(center.x + 15 * scale, center.y - 1 * scale);
+  ctx.moveTo(center.x - 5 * scale, center.y - 8 * scale);
+  ctx.lineTo(center.x - 5 * scale, center.y + 10 * scale);
+  ctx.moveTo(center.x + 8 * scale, center.y - 7 * scale);
+  ctx.lineTo(center.x + 8 * scale, center.y + 6 * scale);
   ctx.stroke();
+  for (const side of [-1, 1] as const) {
+    for (let index = 0; index < 4; index += 1) {
+      drawNode(ctx, { x: center.x + side * 5 * scale, y: center.y + (index - 1.5) * 7.5 * scale }, 1.6 * scale, 0.9);
+    }
+  }
   drawNode(ctx, center, 3.4 * scale, 1);
 
   // Small eye cluster at the leading edge, with a subtle scan/look during the pause.
