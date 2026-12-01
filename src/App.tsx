@@ -3,7 +3,6 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import Cursor from "./components/Cursor";
-import DigitalSpider from "./components/DigitalSpider";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -24,7 +23,6 @@ export default function App() {
     <Router>
       <Loader />
       <Cursor />
-      <DigitalSpider />
       <Nav />
       <main>
         <Routes>

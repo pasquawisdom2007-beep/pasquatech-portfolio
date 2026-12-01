@@ -387,18 +387,6 @@ html.is-revealed .hero .hero__stats { animation: introUp 0.9s var(--ease) 0.7s b
 }
 .cursor-ring--active { width: 54px; height: 54px; border-color: var(--accent); background: var(--accent-soft); }
 
-/* ============ realistic digital spider encounter ============ */
-.digital-spider {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  width: 100vw;
-  height: 100vh;
-  display: block;
-  pointer-events: none;
-  overflow: hidden;
-}
-
 /* ============ reveal / transitions ============ */
 .reveal {
   opacity: 0;
@@ -419,7 +407,6 @@ html.is-revealed .hero .hero__stats { animation: introUp 0.9s var(--ease) 0.7s b
   .loader__grid, .loader__orb, .loader__ring--inner, .loader__dot, .loader__ellipsis::after,
   html.is-revealed .nav, html.is-revealed .hero h1, html.is-revealed .hero .eyebrow,
   html.is-revealed .hero .hero__actions, html.is-revealed .hero .hero__stats { animation: none !important; }
-  .digital-spider { display: none; }
   html.is-loading .nav, html.is-loading .hero .reveal { opacity: 1 !important; }
 }
 
