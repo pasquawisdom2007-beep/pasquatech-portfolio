@@ -53,7 +53,18 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={120}>
-              <Terminal />
+              <div className="hero__visual">
+                <div className="profile-orbit" role="img" aria-label="Pasqua Dev profile portrait with a blue orbiting light">
+                  <div className="profile-orbit__halo" />
+                  <div className="profile-orbit__portrait">
+                    <img src="/pasqua-profile.png" alt="Pasqua Dev" />
+                  </div>
+                  <div className="profile-orbit__track" aria-hidden="true">
+                    <span className="profile-orbit__orb" />
+                  </div>
+                </div>
+                <Terminal />
+              </div>
             </Reveal>
           </div>
         </div>

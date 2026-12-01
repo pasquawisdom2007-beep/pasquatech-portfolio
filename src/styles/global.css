@@ -407,6 +407,7 @@ html.is-revealed .hero .hero__stats { animation: introUp 0.9s var(--ease) 0.7s b
   .loader__grid, .loader__orb, .loader__ring--inner, .loader__dot, .loader__ellipsis::after,
   html.is-revealed .nav, html.is-revealed .hero h1, html.is-revealed .hero .eyebrow,
   html.is-revealed .hero .hero__actions, html.is-revealed .hero .hero__stats { animation: none !important; }
+  .profile-orbit__track { animation: none; }
   html.is-loading .nav, html.is-loading .hero .reveal { opacity: 1 !important; }
 }
 
@@ -521,6 +522,55 @@ html.is-revealed .hero .hero__stats { animation: introUp 0.9s var(--ease) 0.7s b
 .hero { padding: calc(var(--nav-h) + 72px) 0 40px; position: relative; overflow: hidden; }
 .hero__top { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
 @media (max-width: 960px) { .hero__top { grid-template-columns: 1fr; } }
+.hero__visual { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.profile-orbit {
+  position: relative;
+  width: min(360px, 78vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.profile-orbit__halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(75, 143, 234, 0.24), rgba(75, 143, 234, 0.06) 45%, transparent 70%);
+  filter: blur(14px);
+  z-index: -2;
+}
+.profile-orbit__portrait {
+  width: 68%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid rgba(75, 193, 255, 0.8);
+  background: var(--card);
+  box-shadow: 0 0 0 9px rgba(75, 143, 234, 0.06), 0 0 42px rgba(37, 169, 255, 0.34), inset 0 0 30px rgba(7, 11, 18, 0.35);
+  z-index: 1;
+}
+.profile-orbit__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.profile-orbit__track {
+  position: absolute;
+  inset: 4%;
+  border: 1px solid rgba(75, 143, 234, 0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(75, 143, 234, 0.08), inset 0 0 24px rgba(75, 143, 234, 0.04);
+  animation: profileOrbit 7s linear infinite;
+  z-index: 2;
+}
+.profile-orbit__orb {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #72d5ff;
+  box-shadow: 0 0 9px #72d5ff, 0 0 24px rgba(37, 169, 255, 0.95), 0 0 52px rgba(37, 169, 255, 0.56);
+}
+@keyframes profileOrbit { to { transform: rotate(360deg); } }
 .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
 .hero__stats { display: flex; gap: 30px; margin-top: 44px; flex-wrap: wrap; }
 .hero__stat-num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
